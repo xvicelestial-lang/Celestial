@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Celestial — Contact</title>
+
+<style>
+:root{
+  --bg:#0b1020;
+  --panel:#121a35;
+  --card:#1a2550;
+  --accent:#7c9cff;
+  --accent2:#38bdf8;
+  --text:#e7ebff;
+  --muted:#aab1ff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,Arial,sans-serif;
+  background:linear-gradient(180deg,var(--bg),#070b18);
+  color:var(--text)
+}
+.container{max-width:1100px;margin:auto;padding:24px}
+header{border-bottom:1px solid #23306b;background:#0b1020cc}
+nav{display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:900;letter-spacing:1px}
+.btn{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#071028;
+  padding:12px 18px;
+  border-radius:14px;
+  font-weight:800;
+  border:none;
+  cursor:pointer
+}
+.card{
+  background:var(--card);
+  border:1px solid #2a3aa0;
+  border-radius:20px;
+  padding:22px;
+  margin-top:32px
+}
+input,textarea{
+  width:100%;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #2a3aa0;
+  background:#0e1540;
+  color:var(--text)
+}
+label{display:block;margin-bottom:14px}
+.muted{color:var(--muted)}
+footer{
+  border-top:1px solid #23306b;
+  margin-top:60px;
+  padding:20px;
+  text-align:center;
+  color:var(--muted)
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <div class="brand">CELESTIAL</div>
+      <a href="#contact" class="btn">Contacter</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+<section>
+  <h1>Contact & Assistance</h1>
+  <p class="muted">
+    Envoie un message avec ton prénom, ton email et ton compte Roblox.
+    Tu recevras une réponse rapidement.
+  </p>
+</section>
+
+<section id="contact" class="card">
+  <h2>Formulaire de contact</h2>
+
+  <form id="contactForm">
+
+    <label>
+      Prénom
+      <input id="prenom" required placeholder="Ton prénom">
+    </label>
+
+    <label>
+      Email
+      <input id="email" type="email" required placeholder="ton@email.com">
+    </label>
+
+    <label>
+      Pseudo Roblox
+      <input id="roblox" required placeholder="Pseudo Roblox">
+    </label>
+
+    <label>
+      Message
+      <textarea id="message" rows="4" required placeholder="Explique ton problème"></textarea>
+    </label>
+
+    <button class="btn" type="submit">Envoyer</button>
+
+  </form>
+</section>
+
+</main>
+
+<footer>
+  CELESTIAL — Site d’aide & contact • Discord : x_celestial_x_
+</footer>
+
+<script>
+const DISCORD_WEBHOOK_URL = "COLLE_ICI_TON_WEBHOOK_DISCORD";
+
+document.getElementById("contactForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const prenom = prenomInput = document.getElementById("prenom").value;
+  const email = document.getElementById("email").value;
+  const roblox = document.getElementById("roblox").value;
+  const message = document.getElementById("message").value;
+
+  const payload = {
+    embeds: [{
+      title: "📩 Nouveau message - Celestial",
+      color: 7506394,
+      fields: [
+        { name: "👤 Prénom", value: prenom, inline: true },
+        { name: "📧 Email", value: email, inline: true },
+        { name: "🎮 Roblox", value: roblox },
+        { name: "📝 Message", value: message }
+      ],
+      timestamp: new Date()
+    }]
+  };
+
+  try{
+    await fetch(DISCORD_WEBHOOK_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(payload)
+    });
+    alert("Message envoyé avec succès !");
+    e.target.reset();
+  }catch{
+    alert("Erreur lors de l'envoi.");
+  }
+});
+</script>
+
+</body>
+</html>
